@@ -4,9 +4,28 @@
 
 An open benchmark suite comparing OmniPHP, Laravel Go and Laravel Rust under equivalent workloads, database fixtures and load conditions. Reproduce the tests on your own machine, explore the raw measurements, and compare the results.
 
-![OmniPHP v0.7.6 benchmark results](reference/2026-12-10/benchmark-comparison.png)
+![OmniPHP v0.8.0 HTTP/2 benchmark results](reference/2026-12-10-http2/benchmark-comparison-http2.png)
 
-## Published reference run — 2026-12-10
+## Published native HTTP/2 run — OmniPHP v0.8.0 (2026-12-10)
+
+Apple M5 (10 cores, macOS 27.0.1), PHP 8.6.0 with tracing JIT, Go 1.27.4, Rust 1.100.1, PostgreSQL 18.7, and oha 1.17.0. Native HTTP/2 cleartext (h2c, prior knowledge) with 4 TCP connections × 16 streams for single-worker (64 concurrent; 4 × 32 for 128) and 8 TCP connections × 8 streams for eight-worker (64 concurrent; 8 × 16 for 128), six-second measurements after warmup.
+
+| Single-worker HTTP/2 throughput (requests/sec) | OmniPHP 0.8.0 | Laravel Go 0.3.0 | Laravel Rust 0.3.0 |
+|---|---:|---:|---:|
+| Minimal HTTP / JSON | **283,910** | 38,479 | 141,558 |
+| Dynamic JSON (20 objects) | **99,620** | 28,542 | 61,553 |
+| PostgreSQL primary-key lookup | **70,151** | 25,959 | 52,016 |
+| PostgreSQL list (20 rows) | **42,416** | 20,673 | 33,708 |
+| Async database I/O (c=64) | 5,634 | 5,590 | **5,728** |
+| Async database I/O (c=128) | 5,695 | 5,682 | **5,728** |
+
+**OmniPHP v0.8.0 led 4/6 single-worker and 4/6 eight-worker HTTP/2 throughput tests.** For minimal HTTP/JSON, single-worker throughput reached **283,910 RPS** (+100.6% vs Laravel Rust, 7.38× vs Laravel Go) with 0.404 ms p99 latency (vs 0.860 ms Rust, 3.632 ms Go). All 36 measurements returned HTTP 200 with zero errors. Rust led the database sleep I/O cases and used less memory (RSS). In eight-worker mode, OmniPHP splits the 64-connection pool across 8 separate worker processes (8 PG connections each), so uneven TCP connection distribution across workers reduces throughput in sleep-bound pool-queueing scenarios.
+
+- [Full HTTP/2 report](reference/2026-12-10-http2/REPORT.md) · [Raw JSON, 1 worker](reference/2026-12-10-http2/workers-1) · [8 workers](reference/2026-12-10-http2/workers-8) · [SVG graphic](reference/2026-12-10-http2/benchmark-comparison-http2.svg)
+
+## Published HTTP/1.1 run — OmniPHP v0.7.6 (2026-12-10)
+
+![OmniPHP v0.7.6 HTTP/1.1 benchmark results](reference/2026-12-10/benchmark-comparison.png)
 
 Apple M5 (10 cores, macOS 27.0.1), PHP 8.6.0 with tracing JIT, Go 1.27.4, Rust 1.100.1, PostgreSQL 18.7, and oha 1.17.0. Each framework runs separately on the same machine, with six-second HTTP/1.1 keep-alive measurements after warmup. All three use the same 10,000-row database fixture and a total connection pool limit of 64.
 
@@ -61,8 +80,10 @@ bash run.sh all
 `setup.sh` installs pinned versions using Composer, Go modules and Cargo, then validates the deterministic fixture. Repeat setup safely against the same fixture; it does not delete existing rows. `run.sh` launches only one framework at a time, validates exact JSON payloads for all five endpoints, warms up each server, and runs six workloads. HTTP requests are sent over loopback. Each run produces a separate directory under `runs/` containing raw JSON, environment details, RSS measurements, server logs and `REPORT.md`. The runner stops if an endpoint fails validation or returns an error during measurement.
 
 ```bash
-bash run.sh 1                       # 1 worker only
-bash run.sh 8                       # 8 workers only
+bash run.sh 1                       # HTTP/1.1, 1 worker only
+bash run.sh 8                       # HTTP/1.1, 8 workers only
+BENCH_PROTO=http2 bash run.sh all   # Native HTTP/2 (h2c), 1 and 8 workers
+BENCH_PROTO=http2 bash run.sh 1     # Native HTTP/2 (h2c), 1 worker only
 BENCH_DURATION=1s bash run.sh all   # quick verification run
 ONLY_FW=omniphp bash run.sh 1       # a single implementation
 ```
@@ -79,7 +100,7 @@ ONLY_FW=omniphp bash run.sh 1       # a single implementation
 - [Runner](run.sh): 64 concurrent HTTP connections by default; 128 for the last I/O case; HTTP/1.1 keep-alive; `oha -w` waits for outstanding requests.
 - [Correctness check](smoke.py): compares response fields and values, not just status codes.
 - One PHP worker has a 64-connection pool; eight PHP workers have eight connections each. Go's `GOMAXPROCS` and Rust's `TOKIO_WORKER_THREADS` are set to the selected worker count, with `DB_MAX_CONNECTIONS=64`.
-- OmniPHP uses OPcache tracing JIT with request logging disabled. Laravel Go and Laravel Rust use production settings, release binaries, standard API routing and error-level logging. Laravel Rust uses the mimalloc allocator.
+- OmniPHP uses OPcache tracing JIT with request logging disabled. In HTTP/2 mode (`BENCH_PROTO=http2`), OmniPHP uses `php-server` v0.8.0 native HTTP/2 with `streamFiberPoolSize=16` (with per-request database Fiber-state cleanup in `FiberKernel`). Because Laravel Go and Laravel Rust v0.3.0 built-in CLI listeners serve HTTP/1.1 only, `BENCH_PROTO=http2` serves the same application handlers over Go's `http.Server` (`SetUnencryptedHTTP2(true)`) and Rust's Axum/Hyper HTTP/2 transport (`Application::into_router()`). Laravel Rust uses the mimalloc allocator.
 - No caching of application responses: JSON is constructed for each request; database cases execute a query for each request.
 
 Independent reproductions, methodology improvements and contrary results are welcome. Share your benchmark results, commands, toolchain and hardware details through GitHub Issues or Pull Requests.

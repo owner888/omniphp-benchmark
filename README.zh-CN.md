@@ -4,9 +4,21 @@
 
 这是 OmniPHP、Laravel Go 和 Laravel Rust 的开源性能对比项目。三个框架在相同的测试场景、数据库和负载条件下运行，任何人都可以复现测试、查看完整数据并比较结果。
 
-![性能对比](reference/2026-12-10/benchmark-comparison.png)
+![OmniPHP v0.8.0 HTTP/2 性能对比](reference/2026-12-10-http2/benchmark-comparison-http2.png)
 
-## 2026-12-10 性能测试结果
+## 2026-12-10 原生 HTTP/2 性能测试（OmniPHP v0.8.0）
+
+测试环境为 Apple M5（10 核，macOS 27.0.1）、PHP 8.6.0（Tracing JIT）、Go 1.27.4、Rust 1.100.1、PostgreSQL 18.7 和 oha 1.17.0。采用原生 HTTP/2 明文直连（h2c），单 Worker 使用 4 条 TCP 连接 × 16 并发 Stream（64 并发；128 并发为 4 × 32），8 Worker 使用 8 条 TCP 连接 × 8 并发 Stream（64 并发；128 并发为 8 × 16），预热后每项测量 6 秒。
+
+**OmniPHP v0.8.0 在单 Worker 的 4/6 项及 8 Worker 的 4/6 项 HTTP/2 吞吐量测试中领先。** 极简 HTTP/JSON 接口单 Worker 达 **283,910 RPS**（比 Laravel Rust 高 100.6%，达到 Laravel Go 的 7.38 倍），p99 延迟 0.404 ms（Rust 0.860 ms，Go 3.632 ms）。动态 JSON 达 99,620 RPS（+61.8% vs Rust），数据库单行查询达 70,151 RPS（+34.9% vs Rust），列表查询达 42,416 RPS（+25.8% vs Rust）。全部 36 组测量均返回 HTTP 200，零错误。
+
+Rust 在数据库连接池阻塞休眠（`pg_sleep`）场景领先，且驻留内存（RSS）更低。8 Worker 模式下 OmniPHP 将 64 个数据库连接均分到 8 个独立进程（每进程 8 连接），在少量长连接分配不均时，连接池排队场景吞吐量会受影响。由于 Laravel Go 和 Laravel Rust v0.3.0 原生 CLI 监听仅支持 HTTP/1.1，HTTP/2 模式通过二者公开的应用入口启用 Go 原生 `http.Protocols` 与 Rust Axum/Hyper HTTP/2，业务 Handler 完全一致。
+
+[完整 HTTP/2 报告](reference/2026-12-10-http2/REPORT.md) · [单 Worker 原始 JSON](reference/2026-12-10-http2/workers-1) · [8 Worker 原始 JSON](reference/2026-12-10-http2/workers-8)
+
+## 2026-12-10 HTTP/1.1 性能测试结果（OmniPHP v0.7.6）
+
+![HTTP/1.1 性能对比](reference/2026-12-10/benchmark-comparison.png)
 
 测试环境为 Apple M5（10 核，macOS 27.0.1）、PHP 8.6.0（Tracing JIT）、Go 1.27.4、Rust 1.100.1、PostgreSQL 18.7 和 oha 1.17.0。三个框架在同一台机器上依次运行，使用相同的 10,000 行测试数据和总上限为 64 的数据库连接池。预热后通过 HTTP/1.1 Keep-Alive 对每项场景测量 6 秒。
 
@@ -43,8 +55,10 @@ bash run.sh all
 `setup.sh` 创建并校验统一测试数据，安装锁定版本的依赖并编译 Go/Rust。重复执行不会删除已有数据。`run.sh` 顺序运行三个服务，核对五个接口的完整 JSON 值，再执行预热和六项压测，任一请求错误都会中止。每次生成独立 `runs/` 目录，包括原始 JSON、日志、版本信息、RSS 和 `REPORT.md`。
 
 ```bash
-bash run.sh 1                       # 仅单 Worker
-bash run.sh 8                       # 仅 8 Worker
+bash run.sh 1                       # HTTP/1.1，仅单 Worker
+bash run.sh 8                       # HTTP/1.1，仅 8 Worker
+BENCH_PROTO=http2 bash run.sh all   # 原生 HTTP/2（h2c），1 Worker 与 8 Worker
+BENCH_PROTO=http2 bash run.sh 1     # 原生 HTTP/2（h2c），仅单 Worker
 BENCH_DURATION=1s bash run.sh all   # 快速验证
 ONLY_FW=omniphp bash run.sh 1       # 仅测试 OmniPHP
 ```

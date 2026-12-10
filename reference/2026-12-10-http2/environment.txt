@@ -1,0 +1,12 @@
+Darwin 27.0.0 arm64
+Apple M5
+10
+27.0.1
+PHP 8.6.0 (cli) (built: Nov 17 2026 14:21:54) (NTS)
+go version go1.27.4 darwin/arm64
+rustc 1.100.1 (20ddd0171 2026-11-25)
+oha 1.17.0
+18.7 (Homebrew)
+duration=6s
+protocol=http2
+h2_connections=auto(max(4,workers))

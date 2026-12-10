@@ -4,8 +4,11 @@ ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 cd "$ROOT"
 source "$ROOT/env.sh"
 DURATION="${BENCH_DURATION:-6s}"
+PROTO="${BENCH_PROTO:-http1}"
+case "$PROTO" in http1|http2) ;; *) echo 'BENCH_PROTO must be http1 or http2' >&2; exit 2;; esac
+H2_CONNS_OVERRIDE="${BENCH_H2_CONNS:-}"
 MODE="${1:-all}"
-case "$MODE" in all) modes=(1 8);; 1|8) modes=("$MODE");; *) echo 'Usage: bash run.sh [all|1|8]' >&2; exit 2;; esac
+case "$MODE" in all) modes=(1 8);; 1|8) modes=("$MODE");; *) echo 'Usage: [BENCH_PROTO=http1|http2] bash run.sh [all|1|8]' >&2; exit 2;; esac
 ONLY_FW="${ONLY_FW:-}"
 case "$ONLY_FW" in ''|omniphp|laravel-go|laravel-rust) ;; *) echo 'Unknown framework' >&2; exit 2;; esac
 mkdir -p runs
@@ -37,7 +40,8 @@ trap 'exit 143' TERM
     rustc --version
     oha --version
     psql -X -Atc 'SHOW server_version'
-    printf 'duration=%s\n' "$DURATION"
+    printf 'duration=%s\nprotocol=%s\n' "$DURATION" "$PROTO"
+    if [[ "$PROTO" == http2 ]]; then printf 'h2_connections=%s\n' "${H2_CONNS_OVERRIDE:-auto(max(4,workers))}"; fi
 } > "$RUN_DIR/environment.txt"
 
 rss_mb() {
@@ -56,32 +60,53 @@ import socket, sys
 with socket.socket() as sock:
     sock.bind(('127.0.0.1', int(sys.argv[1])))
 PY
-    echo "Benchmarking $fw ($workers workers, local port $port)"
+    local h2_flag=0
+    local h2_conns="${H2_CONNS_OVERRIDE:-$((workers > 4 ? workers : 4))}"
+    if [[ "$PROTO" == http2 ]]; then
+        h2_flag=1
+        echo "Benchmarking $fw ($workers workers, http2, $h2_conns TCP conns, local port $port)"
+    else
+        echo "Benchmarking $fw ($workers workers, http1, local port $port)"
+    fi
     (
-        export APP_URL="$base" APP_NAME=Laravel
+        export APP_URL="$base" APP_NAME=Laravel BENCH_HTTP2="$h2_flag" BENCH_PORT="$port"
         case "$fw" in
-            omniphp) cd apps/omniphp; exec env BENCH_PORT="$port" BENCH_WORKERS="$workers" DB_POOL_SIZE="$((64 / workers))" php -d zend.assertions=-1 -d opcache.enable_cli=1 -d opcache.jit=tracing -d opcache.jit_buffer_size=128M server.php start ;;
+            omniphp) cd apps/omniphp; exec env BENCH_WORKERS="$workers" DB_POOL_SIZE="$((64 / workers))" php -d zend.assertions=-1 -d opcache.enable_cli=1 -d opcache.jit=tracing -d opcache.jit_buffer_size=128M server.php start ;;
             laravel-go) cd apps/laravel-go; exec env GOMAXPROCS="$workers" ./app serve --host 127.0.0.1 --port "$port" -q ;;
             laravel-rust) cd apps/laravel-rust; exec env DB_CONNECTION=postgres TOKIO_WORKER_THREADS="$workers" ./target/release/laravel-rust serve --host 127.0.0.1 --port "$port" -q ;;
         esac
     ) > "$out/$fw.log" 2>&1 &
     CURRENT_PID=$!
     local ready=0
+    local curl_args=(-sf --max-time 1)
+    if [[ "$PROTO" == http2 ]]; then curl_args=(--http2-prior-knowledge -sf --max-time 1); fi
     for _ in $(seq 1 150); do
         if ! kill -0 "$CURRENT_PID" 2>/dev/null; then break; fi
-        if curl -sf --max-time 1 "$base/api/ping" >/dev/null 2>&1; then ready=1; break; fi
+        if curl "${curl_args[@]}" "$base/api/ping" >/dev/null 2>&1; then ready=1; break; fi
         sleep 0.1
     done
     if [[ "$ready" != 1 ]]; then echo "Server failed to start; see $out/$fw.log" >&2; exit 1; fi
-    python3 "$ROOT/smoke.py" "$fw" "$base"
+    if [[ "$PROTO" == http2 ]]; then
+        python3 "$ROOT/smoke.py" "$fw" "$base" --http2
+    else
+        python3 "$ROOT/smoke.py" "$fw" "$base"
+    fi
     for spec in '2s /api/ping' '1s /api/json' '2s /api/db/users/42' '1s /api/db/users?limit=20'; do
-        oha --no-tui -w -z "${spec%% *}" -c 32 "$base${spec#* }" >/dev/null
+        if [[ "$PROTO" == http2 ]]; then
+            oha --http2 --no-tui -w -z "${spec%% *}" -c "$h2_conns" -p 8 "$base${spec#* }" >/dev/null
+        else
+            oha --no-tui -w -z "${spec%% *}" -c 32 "$base${spec#* }" >/dev/null
+        fi
     done
     local before after
     before=$(rss_mb)
     run_case() {
         local scenario="$1" concurrency="$2" path="$3" file="$out/${fw}_${1}.json"
-        oha --no-tui -w -z "$DURATION" -c "$concurrency" --output-format json "$base$path" > "$file"
+        if [[ "$PROTO" == http2 ]]; then
+            oha --http2 --no-tui -w -z "$DURATION" -c "$h2_conns" -p "$((concurrency / h2_conns))" --output-format json "$base$path" > "$file"
+        else
+            oha --no-tui -w -z "$DURATION" -c "$concurrency" --output-format json "$base$path" > "$file"
+        fi
         python3 - "$file" "$scenario" <<'PY'
 import json, sys
 with open(sys.argv[1]) as f:

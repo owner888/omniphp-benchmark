@@ -100,11 +100,18 @@ Router::get('/api/io/sleep', static function (Context $ctx): void {
     $ctx->json(['ok' => true, 'framework' => 'omniphp', 'sleep_ms' => 10]);
 });
 
+$http2 = getenv('BENCH_HTTP2') === '1';
+$streamFiberPool = $http2
+    ? (int) (getenv('BENCH_STREAM_FIBER_POOL') !== false ? getenv('BENCH_STREAM_FIBER_POOL') : 16)
+    : 0;
+
 $serverConfig = new ServerConfig(
     host: '127.0.0.1',
     port: $port,
     maxConnections: 4096,
     reusePort: true,
+    http2: $http2,
+    streamFiberPoolSize: $streamFiberPool,
 );
 
 if ($workers <= 1) {

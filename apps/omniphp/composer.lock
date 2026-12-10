@@ -4,31 +4,31 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "a17716ddbc24e9aacdea1e803527ca68",
+    "content-hash": "600fa7ed8f82748f8fd98ab1488bab5b",
     "packages": [
         {
             "name": "omniphp/framework",
-            "version": "v0.7.6",
+            "version": "v0.8.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/owner888/omniphp.git",
-                "reference": "ec83a48e624f34637688a13b86d9ee95f95be7e9"
+                "reference": "2fbce5f384154c077b0f609dada2af7441c106f9"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/owner888/omniphp/zipball/ec83a48e624f34637688a13b86d9ee95f95be7e9",
-                "reference": "ec83a48e624f34637688a13b86d9ee95f95be7e9",
+                "url": "https://api.github.com/repos/owner888/omniphp/zipball/2fbce5f384154c077b0f609dada2af7441c106f9",
+                "reference": "2fbce5f384154c077b0f609dada2af7441c106f9",
                 "shasum": ""
             },
             "require": {
                 "ext-json": "*",
                 "ext-mbstring": "*",
                 "ext-pdo": "*",
-                "owner888/php-async": "^1.4.3",
-                "owner888/php-http": "^1.2",
+                "owner888/php-async": "^1.4.4",
+                "owner888/php-http": "^1.2.1",
                 "owner888/php-mysql": "^1.0",
                 "owner888/php-redis": "^1.1.1",
-                "owner888/php-server": "^0.7.5",
+                "owner888/php-server": "^0.8.0",
                 "php": ">=8.4"
             },
             "require-dev": {
@@ -81,20 +81,20 @@
                 "issues": "https://github.com/owner888/omniphp/issues",
                 "source": "https://github.com/owner888/omniphp"
             },
-            "time": "2026-12-10T08:35:24+00:00"
+            "time": "2026-12-10T12:23:47+00:00"
         },
         {
             "name": "owner888/php-async",
-            "version": "v1.4.3",
+            "version": "v1.4.4",
             "source": {
                 "type": "git",
                 "url": "https://github.com/owner888/php-async.git",
-                "reference": "408a943c6cdee5bf07ff50b74fe29d996efdebf8"
+                "reference": "3dd4f62287e5c47f2e56ba09f628f08b9f24b42c"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/owner888/php-async/zipball/408a943c6cdee5bf07ff50b74fe29d996efdebf8",
-                "reference": "408a943c6cdee5bf07ff50b74fe29d996efdebf8",
+                "url": "https://api.github.com/repos/owner888/php-async/zipball/3dd4f62287e5c47f2e56ba09f628f08b9f24b42c",
+                "reference": "3dd4f62287e5c47f2e56ba09f628f08b9f24b42c",
                 "shasum": ""
             },
             "require": {
@@ -126,23 +126,23 @@
             ],
             "support": {
                 "issues": "https://github.com/owner888/php-async/issues",
-                "source": "https://github.com/owner888/php-async/tree/v1.4.3"
+                "source": "https://github.com/owner888/php-async/tree/v1.4.4"
             },
-            "time": "2026-12-10T08:29:59+00:00",
-            "published-time": "2026-12-10T08:30:23+00:00"
+            "time": "2026-12-10T12:21:19+00:00",
+            "published-time": "2026-12-10T12:21:25+00:00"
         },
         {
             "name": "owner888/php-http",
-            "version": "v1.2.0",
+            "version": "v1.2.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/owner888/php-http.git",
-                "reference": "69fda7b4ece010ce2ea1618b9d1c642f4eb753f7"
+                "reference": "a4bcb601813271ae117f51a402fe3a8a3fe83a95"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/owner888/php-http/zipball/69fda7b4ece010ce2ea1618b9d1c642f4eb753f7",
-                "reference": "69fda7b4ece010ce2ea1618b9d1c642f4eb753f7",
+                "url": "https://api.github.com/repos/owner888/php-http/zipball/a4bcb601813271ae117f51a402fe3a8a3fe83a95",
+                "reference": "a4bcb601813271ae117f51a402fe3a8a3fe83a95",
                 "shasum": ""
             },
             "require": {
@@ -182,10 +182,10 @@
             ],
             "support": {
                 "issues": "https://github.com/owner888/php-http/issues",
-                "source": "https://github.com/owner888/php-http/tree/v1.2.0"
+                "source": "https://github.com/owner888/php-http/tree/v1.2.1"
             },
-            "time": "2026-12-08T07:53:26+00:00",
-            "published-time": "2026-12-08T07:53:31+00:00"
+            "time": "2026-12-10T12:20:02+00:00",
+            "published-time": "2026-12-10T12:20:07+00:00"
         },
         {
             "name": "owner888/php-mysql",
@@ -298,24 +298,24 @@
         },
         {
             "name": "owner888/php-server",
-            "version": "v0.7.5",
+            "version": "v0.8.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/owner888/php-server.git",
-                "reference": "d66a79aeeb4dfd48690883e2d85fdc7cfa9d7d4b"
+                "reference": "73d3d00060e6c0ba30f28ea45e7dfc6b308f4c76"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/owner888/php-server/zipball/d66a79aeeb4dfd48690883e2d85fdc7cfa9d7d4b",
-                "reference": "d66a79aeeb4dfd48690883e2d85fdc7cfa9d7d4b",
+                "url": "https://api.github.com/repos/owner888/php-server/zipball/73d3d00060e6c0ba30f28ea45e7dfc6b308f4c76",
+                "reference": "73d3d00060e6c0ba30f28ea45e7dfc6b308f4c76",
                 "shasum": ""
             },
             "require": {
-                "owner888/php-async": "^1.4.3",
+                "owner888/php-async": "^1.4.4",
+                "owner888/php-http": "^1.2.1",
                 "php": ">=8.4"
             },
             "require-dev": {
-                "owner888/php-http": "^1.1",
                 "phpunit/phpunit": "^11.0 || ^12.0"
             },
             "type": "library",
@@ -334,7 +334,7 @@
                     "homepage": "https://github.com/owner888"
                 }
             ],
-            "description": "Fiber-native pure-PHP asynchronous HTTP/1.1 & WebSocket server powered by owner888/php-async and PHP 8.6 Io\\Poll.",
+            "description": "Fiber-native pure-PHP asynchronous HTTP/1.1, experimental HTTP/2 and WebSocket server powered by owner888/php-async and PHP 8.6 Io\\Poll.",
             "homepage": "https://github.com/owner888/php-server",
             "keywords": [
                 "async",
@@ -348,10 +348,10 @@
             ],
             "support": {
                 "issues": "https://github.com/owner888/php-server/issues",
-                "source": "https://github.com/owner888/php-server/tree/v0.7.5"
+                "source": "https://github.com/owner888/php-server/tree/v0.8.0"
             },
-            "time": "2026-12-10T08:30:43+00:00",
-            "published-time": "2026-12-10T08:31:01+00:00"
+            "time": "2026-12-10T12:22:08+00:00",
+            "published-time": "2026-12-10T12:22:13+00:00"
         }
     ],
     "packages-dev": [],
