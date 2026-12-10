@@ -1,0 +1,7 @@
+{
+  "framework": "omniphp",
+  "workers": 1,
+  "db_max_connections": 64,
+  "rss_warmup_mb": 34.08,
+  "rss_after_mb": 38.50
+}

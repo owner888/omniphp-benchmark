@@ -1,0 +1,11 @@
+.env
+.env.*
+**/vendor/
+**/target/
+**/node_modules/
+**/runtime/
+**/storage/
+/apps/laravel-go/app
+/runs/
+__pycache__/
+.DS_Store

@@ -1,0 +1,368 @@
+{
+    "_readme": [
+        "This file locks the dependencies of your project to a known state",
+        "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
+        "This file is @generated automatically"
+    ],
+    "content-hash": "a17716ddbc24e9aacdea1e803527ca68",
+    "packages": [
+        {
+            "name": "omniphp/framework",
+            "version": "v0.7.6",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/owner888/omniphp.git",
+                "reference": "ec83a48e624f34637688a13b86d9ee95f95be7e9"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/owner888/omniphp/zipball/ec83a48e624f34637688a13b86d9ee95f95be7e9",
+                "reference": "ec83a48e624f34637688a13b86d9ee95f95be7e9",
+                "shasum": ""
+            },
+            "require": {
+                "ext-json": "*",
+                "ext-mbstring": "*",
+                "ext-pdo": "*",
+                "owner888/php-async": "^1.4.3",
+                "owner888/php-http": "^1.2",
+                "owner888/php-mysql": "^1.0",
+                "owner888/php-redis": "^1.1.1",
+                "owner888/php-server": "^0.7.5",
+                "php": ">=8.4"
+            },
+            "require-dev": {
+                "phpunit/phpunit": "^11.5"
+            },
+            "suggest": {
+                "ext-pgsql": "Required for the native async PostgreSQL driver (AsyncPostgresPdo)",
+                "ext-redis": "Required for the Redis cache driver, the Redis Stream queue and the rate-limit middleware"
+            },
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "OmniPHP\\": "src/"
+                }
+            },
+            "autoload-dev": {
+                "psr-4": {
+                    "OmniPHP\\Tests\\": "tests/"
+                }
+            },
+            "scripts": {
+                "test": [
+                    "phpunit"
+                ]
+            },
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "owner888",
+                    "homepage": "https://github.com/owner888"
+                }
+            ],
+            "description": "OmniPHP — The universal PHP framework. Lightweight, Fiber-native (owner888/php-server + php-async): HTTP/WS/TCP router & middleware, query builder & migrations, Redis Stream queue, template engine, cache, i18n and structured logging.",
+            "homepage": "https://github.com/owner888/omniphp",
+            "keywords": [
+                "async",
+                "fiber",
+                "framework",
+                "http",
+                "orm",
+                "php-server",
+                "queue",
+                "redis",
+                "router",
+                "template"
+            ],
+            "support": {
+                "issues": "https://github.com/owner888/omniphp/issues",
+                "source": "https://github.com/owner888/omniphp"
+            },
+            "time": "2026-12-10T08:35:24+00:00"
+        },
+        {
+            "name": "owner888/php-async",
+            "version": "v1.4.3",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/owner888/php-async.git",
+                "reference": "408a943c6cdee5bf07ff50b74fe29d996efdebf8"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/owner888/php-async/zipball/408a943c6cdee5bf07ff50b74fe29d996efdebf8",
+                "reference": "408a943c6cdee5bf07ff50b74fe29d996efdebf8",
+                "shasum": ""
+            },
+            "require": {
+                "ext-openssl": "*",
+                "php": ">=8.3"
+            },
+            "require-dev": {
+                "phpunit/phpunit": "^11.0 || ^12.0"
+            },
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "Owner888\\Async\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "description": "Zero-dependency pure-PHP Fiber runtime with pluggable scheduling, native I/O polling, non-blocking TCP/TLS sockets, DNS, futures and cancellation.",
+            "keywords": [
+                "Socket",
+                "async",
+                "dns",
+                "event-loop",
+                "fiber",
+                "io-poll",
+                "tls"
+            ],
+            "support": {
+                "issues": "https://github.com/owner888/php-async/issues",
+                "source": "https://github.com/owner888/php-async/tree/v1.4.3"
+            },
+            "time": "2026-12-10T08:29:59+00:00",
+            "published-time": "2026-12-10T08:30:23+00:00"
+        },
+        {
+            "name": "owner888/php-http",
+            "version": "v1.2.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/owner888/php-http.git",
+                "reference": "69fda7b4ece010ce2ea1618b9d1c642f4eb753f7"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/owner888/php-http/zipball/69fda7b4ece010ce2ea1618b9d1c642f4eb753f7",
+                "reference": "69fda7b4ece010ce2ea1618b9d1c642f4eb753f7",
+                "shasum": ""
+            },
+            "require": {
+                "owner888/php-async": "^1.0",
+                "php": ">=8.3"
+            },
+            "require-dev": {
+                "phpunit/phpunit": "^11.0 || ^12.0"
+            },
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "Owner888\\Http\\": "src/Http/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "owner888",
+                    "homepage": "https://github.com/owner888"
+                }
+            ],
+            "description": "Pure-PHP HTTP/1.1 and HTTP/2 client (ALPN, HPACK, pools, gzip, proxies) and WebSocket client, powered by owner888/php-async.",
+            "keywords": [
+                "async",
+                "fiber",
+                "hpack",
+                "http",
+                "http2",
+                "proxy",
+                "socks5",
+                "stream-select",
+                "websocket"
+            ],
+            "support": {
+                "issues": "https://github.com/owner888/php-http/issues",
+                "source": "https://github.com/owner888/php-http/tree/v1.2.0"
+            },
+            "time": "2026-12-08T07:53:26+00:00",
+            "published-time": "2026-12-08T07:53:31+00:00"
+        },
+        {
+            "name": "owner888/php-mysql",
+            "version": "v1.2.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/owner888/php-mysql.git",
+                "reference": "865ef7e60ac90b9c51a5faf81197e29ca3ce1c1d"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/owner888/php-mysql/zipball/865ef7e60ac90b9c51a5faf81197e29ca3ce1c1d",
+                "reference": "865ef7e60ac90b9c51a5faf81197e29ca3ce1c1d",
+                "shasum": ""
+            },
+            "require": {
+                "owner888/php-async": "^1.0",
+                "php": ">=8.3"
+            },
+            "require-dev": {
+                "phpunit/phpunit": "^11.0 || ^12.0"
+            },
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "Owner888\\Mysql\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "owner888",
+                    "homepage": "https://github.com/owner888"
+                }
+            ],
+            "description": "Pure-PHP asynchronous MySQL client (caching_sha2_password, prepared statements, transactions, Fiber connection pool), powered by owner888/php-async.",
+            "keywords": [
+                "async",
+                "fiber",
+                "mysql",
+                "non-blocking",
+                "pool",
+                "prepared-statements",
+                "sql"
+            ],
+            "support": {
+                "issues": "https://github.com/owner888/php-mysql/issues",
+                "source": "https://github.com/owner888/php-mysql/tree/v1.2.0"
+            },
+            "time": "2026-11-30T21:50:07+00:00",
+            "published-time": "2026-11-30T21:50:12+00:00"
+        },
+        {
+            "name": "owner888/php-redis",
+            "version": "v1.1.1",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/owner888/php-redis.git",
+                "reference": "073d4eb1134daef42b19ccfa5d89c53d8eda81ff"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/owner888/php-redis/zipball/073d4eb1134daef42b19ccfa5d89c53d8eda81ff",
+                "reference": "073d4eb1134daef42b19ccfa5d89c53d8eda81ff",
+                "shasum": ""
+            },
+            "require": {
+                "owner888/php-async": "^1.0",
+                "php": ">=8.3"
+            },
+            "require-dev": {
+                "phpunit/phpunit": "^11.0 || ^12.0"
+            },
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "Owner888\\Redis\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "owner888",
+                    "homepage": "https://github.com/owner888"
+                }
+            ],
+            "description": "Pure-PHP asynchronous Redis client (RESP2, Fiber connection pool, pipelines, transactions, Streams, Pub/Sub), powered by owner888/php-async.",
+            "keywords": [
+                "Streams",
+                "async",
+                "fiber",
+                "non-blocking",
+                "pool",
+                "pubsub",
+                "redis",
+                "resp"
+            ],
+            "support": {
+                "issues": "https://github.com/owner888/php-redis/issues",
+                "source": "https://github.com/owner888/php-redis/tree/v1.1.1"
+            },
+            "time": "2026-12-08T14:28:29+00:00",
+            "published-time": "2026-12-08T14:28:47+00:00"
+        },
+        {
+            "name": "owner888/php-server",
+            "version": "v0.7.5",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/owner888/php-server.git",
+                "reference": "d66a79aeeb4dfd48690883e2d85fdc7cfa9d7d4b"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/owner888/php-server/zipball/d66a79aeeb4dfd48690883e2d85fdc7cfa9d7d4b",
+                "reference": "d66a79aeeb4dfd48690883e2d85fdc7cfa9d7d4b",
+                "shasum": ""
+            },
+            "require": {
+                "owner888/php-async": "^1.4.3",
+                "php": ">=8.4"
+            },
+            "require-dev": {
+                "owner888/php-http": "^1.1",
+                "phpunit/phpunit": "^11.0 || ^12.0"
+            },
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "Owner888\\Server\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "owner888",
+                    "homepage": "https://github.com/owner888"
+                }
+            ],
+            "description": "Fiber-native pure-PHP asynchronous HTTP/1.1 & WebSocket server powered by owner888/php-async and PHP 8.6 Io\\Poll.",
+            "homepage": "https://github.com/owner888/php-server",
+            "keywords": [
+                "async",
+                "fiber",
+                "http",
+                "io-poll",
+                "server",
+                "sse",
+                "streaming",
+                "websocket"
+            ],
+            "support": {
+                "issues": "https://github.com/owner888/php-server/issues",
+                "source": "https://github.com/owner888/php-server/tree/v0.7.5"
+            },
+            "time": "2026-12-10T08:30:43+00:00",
+            "published-time": "2026-12-10T08:31:01+00:00"
+        }
+    ],
+    "packages-dev": [],
+    "aliases": [],
+    "minimum-stability": "stable",
+    "stability-flags": {},
+    "prefer-stable": false,
+    "prefer-lowest": false,
+    "platform": {
+        "php": ">=8.4"
+    },
+    "platform-dev": {},
+    "plugin-api-version": "2.11.0"
+}

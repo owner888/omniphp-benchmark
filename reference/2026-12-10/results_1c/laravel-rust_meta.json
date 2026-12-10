@@ -1,0 +1,7 @@
+{
+  "framework": "laravel-rust",
+  "workers": 1,
+  "db_max_connections": 64,
+  "rss_warmup_mb": 17.23,
+  "rss_after_mb": 20.78
+}

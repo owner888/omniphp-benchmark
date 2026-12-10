@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+<defs>
+  <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#101524"/><stop offset="1" stop-color="#0b1020"/></linearGradient>
+  <radialGradient id="glow"><stop stop-color="#5640a4" stop-opacity=".36"/><stop offset="1" stop-color="#5640a4" stop-opacity="0"/></radialGradient>
+  <radialGradient id="blue"><stop stop-color="#13617c" stop-opacity=".22"/><stop offset="1" stop-color="#13617c" stop-opacity="0"/></radialGradient>
+  <linearGradient id="card" x2="0" y2="1"><stop stop-color="#20283c"/><stop offset="1" stop-color="#161e30"/></linearGradient>
+  <linearGradient id="hero" x2="1" y2="0"><stop stop-color="#302951"/><stop offset="1" stop-color="#1a2235"/></linearGradient>
+  <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0V48" fill="none" stroke="#9bb3d8" stroke-opacity=".075"/></pattern>
+</defs>
+<rect width="1600" height="900" fill="url(#bg)"/>
+<ellipse cx="220" cy="130" rx="800" ry="550" fill="url(#glow)"/>
+<ellipse cx="1450" cy="140" rx="650" ry="530" fill="url(#blue)"/>
+<rect width="1600" height="900" fill="url(#grid)"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="800" y="36" font-size="16" fill="#a9a0ff" font-weight="700" text-anchor="middle" letter-spacing="2.6">FIBER + JIT  /  FRAMEWORK PERFORMANCE</text>
+<text x="800" y="95" font-size="57" fill="#f4f6fc" font-weight="700" text-anchor="middle" letter-spacing="0">OmniPHP v0.7.6 Benchmark</text>
+<text x="800" y="132" font-size="23" fill="#a1afc4" font-weight="400" text-anchor="middle" letter-spacing="0">vs Laravel Go v0.3.0 &amp; Laravel Rust v0.3.0  ·  Apple M5  ·  PostgreSQL 18.7</text>
+<rect x="50" y="158" width="484" height="134" rx="15" fill="url(#hero)" stroke="#4b466d"/>
+<text x="74" y="187" font-size="15" fill="#a1afc4" font-weight="700" text-anchor="start" letter-spacing="1.7">REQUESTS / SEC</text>
+<text x="74" y="242" font-size="55" fill="#a9a0ff" font-weight="700" text-anchor="start" letter-spacing="0">135,638</text>
+<text x="74" y="274" font-size="18" fill="#a1afc4" font-weight="400" text-anchor="start" letter-spacing="0">Single-worker HTTP routing</text>
+<rect x="558" y="158" width="484" height="134" rx="15" fill="url(#card)" stroke="#34435a"/>
+<text x="582" y="187" font-size="15" fill="#a1afc4" font-weight="700" text-anchor="start" letter-spacing="1.7">VS LARAVEL GO</text>
+<text x="582" y="242" font-size="55" fill="#54e5a6" font-weight="700" text-anchor="start" letter-spacing="0">+80.5%</text>
+<text x="582" y="274" font-size="18" fill="#a1afc4" font-weight="400" text-anchor="start" letter-spacing="0">Single-worker HTTP throughput</text>
+<rect x="1066" y="158" width="484" height="134" rx="15" fill="url(#card)" stroke="#34435a"/>
+<text x="1090" y="187" font-size="15" fill="#a1afc4" font-weight="700" text-anchor="start" letter-spacing="1.7">VS LARAVEL RUST</text>
+<text x="1090" y="242" font-size="55" fill="#54e5a6" font-weight="700" text-anchor="start" letter-spacing="0">+13.0%</text>
+<text x="1090" y="274" font-size="18" fill="#a1afc4" font-weight="400" text-anchor="start" letter-spacing="0">Single-worker HTTP throughput</text>
+<rect x="50" y="316" width="738" height="414" rx="16" fill="url(#card)" stroke="#3b4660"/>
+<rect x="51" y="317" width="736" height="5" rx="2" fill="#9b87ff" stroke="none"/>
+<text x="74" y="358" font-size="27" fill="#f4f6fc" font-weight="700" text-anchor="start" letter-spacing="0">Single worker</text>
+<rect x="623" y="333" width="141" height="33" rx="16" fill="#183b35" stroke="#28604d"/>
+<text x="694" y="355" font-size="17" fill="#54e5a6" font-weight="700" text-anchor="middle" letter-spacing="0">6/6 fastest</text>
+<text x="74" y="385" font-size="16" fill="#a1afc4" font-weight="400" text-anchor="start" letter-spacing="0">Requests/sec · higher is better</text>
+<rect x="332" y="399" width="139" height="310" rx="9" fill="#292a46" stroke="#49436d"/>
+<text x="401" y="422" font-size="17" fill="#a9a0ff" font-weight="700" text-anchor="middle" letter-spacing="0">OmniPHP</text>
+<text x="539" y="422" font-size="17" fill="#43c9e7" font-weight="700" text-anchor="middle" letter-spacing="0">Laravel Go</text>
+<text x="691" y="422" font-size="17" fill="#ffad76" font-weight="700" text-anchor="middle" letter-spacing="0">Laravel Rust</text>
+<text x="74" y="454" font-size="17" fill="#f4f6fc" font-weight="700" text-anchor="start" letter-spacing="0">HTTP routing / JSON</text>
+<text x="74" y="472" font-size="14" fill="#a1afc4" font-weight="400" text-anchor="start" letter-spacing="0">Minimal response</text>
+<rect x="340" y="434" width="122" height="33" rx="7" fill="#1a483e" stroke="#2b6856"/>
+<text x="401" y="457" font-size="22" fill="#54e5a6" font-weight="700" text-anchor="middle" letter-spacing="0">135,638</text>
+<text x="539" y="457" font-size="22" fill="#d9e2f2" font-weight="500" text-anchor="middle" letter-spacing="0">75,164</text>
+<text x="691" y="457" font-size="22" fill="#d9e2f2" font-weight="500" text-anchor="middle" letter-spacing="0">120,069</text>
+<path d="M74 480H764" stroke="#344057" stroke-opacity=".8"/>
+<text x="74" y="501" font-size="17" fill="#f4f6fc" font-weight="700" text-anchor="start" letter-spacing="0">Dynamic JSON</text>
+<text x="74" y="519" font-size="14" fill="#a1afc4" font-weight="400" text-anchor="start" letter-spacing="0">20 objects</text>
+<rect x="340" y="481" width="122" height="33" rx="7" fill="#1a483e" stroke="#2b6856"/>
+<text x="401" y="504" font-size="22" fill="#54e5a6" font-weight="700" text-anchor="middle" letter-spacing="0">76,053</text>
+<text x="539" y="504" font-size="22" fill="#d9e2f2" font-weight="500" text-anchor="middle" letter-spacing="0">44,765</text>
+<text x="691" y="504" font-size="22" fill="#d9e2f2" font-weight="500" text-anchor="middle" letter-spacing="0">67,482</text>
+<path d="M74 527H764" stroke="#344057" stroke-opacity=".8"/>
+<text x="74" y="548" font-size="17" fill="#f4f6fc" font-weight="700" text-anchor="start" letter-spacing="0">PostgreSQL lookup</text>
+<text x="74" y="566" font-size="14" fill="#a1afc4" font-weight="400" text-anchor="start" letter-spacing="0">1 row by primary key</text>
+<rect x="340" y="528" width="122" height="33" rx="7" fill="#1a483e" stroke="#2b6856"/>
+<text x="401" y="551" font-size="22" fill="#54e5a6" font-weight="700" text-anchor="middle" letter-spacing="0">57,292</text>
+<text x="539" y="551" font-size="22" fill="#d9e2f2" font-weight="500" text-anchor="middle" letter-spacing="0">39,498</text>
+<text x="691" y="551" font-size="22" fill="#d9e2f2" font-weight="500" text-anchor="middle" letter-spacing="0">55,848</text>
+<path d="M74 574H764" stroke="#344057" stroke-opacity=".8"/>
+<text x="74" y="595" font-size="17" fill="#f4f6fc" font-weight="700" text-anchor="start" letter-spacing="0">PostgreSQL list</text>
+<text x="74" y="613" font-size="14" fill="#a1afc4" font-weight="400" text-anchor="start" letter-spacing="0">20 rows</text>
+<rect x="340" y="575" width="122" height="33" rx="7" fill="#1a483e" stroke="#2b6856"/>
+<text x="401" y="598" font-size="22" fill="#54e5a6" font-weight="700" text-anchor="middle" letter-spacing="0">42,252</text>
+<text x="539" y="598" font-size="22" fill="#d9e2f2" font-weight="500" text-anchor="middle" letter-spacing="0">29,054</text>
+<text x="691" y="598" font-size="22" fill="#d9e2f2" font-weight="500" text-anchor="middle" letter-spacing="0">39,073</text>
+<path d="M74 621H764" stroke="#344057" stroke-opacity=".8"/>
+<text x="74" y="642" font-size="17" fill="#f4f6fc" font-weight="700" text-anchor="start" letter-spacing="0">Async database I/O</text>
+<text x="74" y="660" font-size="14" fill="#a1afc4" font-weight="400" text-anchor="start" letter-spacing="0">10 ms sleep · c=64</text>
+<rect x="340" y="622" width="122" height="33" rx="7" fill="#1a483e" stroke="#2b6856"/>
+<text x="401" y="645" font-size="22" fill="#54e5a6" font-weight="700" text-anchor="middle" letter-spacing="0">5,506</text>
+<text x="539" y="645" font-size="22" fill="#d9e2f2" font-weight="500" text-anchor="middle" letter-spacing="0">5,348</text>
+<text x="691" y="645" font-size="22" fill="#d9e2f2" font-weight="500" text-anchor="middle" letter-spacing="0">5,285</text>
+<path d="M74 668H764" stroke="#344057" stroke-opacity=".8"/>
+<text x="74" y="689" font-size="17" fill="#f4f6fc" font-weight="700" text-anchor="start" letter-spacing="0">Connection pool load</text>
+<text x="74" y="707" font-size="14" fill="#a1afc4" font-weight="400" text-anchor="start" letter-spacing="0">10 ms sleep · c=128</text>
+<rect x="340" y="669" width="122" height="33" rx="7" fill="#1a483e" stroke="#2b6856"/>
+<text x="401" y="692" font-size="22" fill="#54e5a6" font-weight="700" text-anchor="middle" letter-spacing="0">5,656</text>
+<text x="539" y="692" font-size="22" fill="#d9e2f2" font-weight="500" text-anchor="middle" letter-spacing="0">5,420</text>
+<text x="691" y="692" font-size="22" fill="#d9e2f2" font-weight="500" text-anchor="middle" letter-spacing="0">5,479</text>
+<rect x="812" y="316" width="738" height="414" rx="16" fill="url(#card)" stroke="#3b4660"/>
+<rect x="813" y="317" width="736" height="5" rx="2" fill="#42b9dd" stroke="none"/>
+<text x="836" y="358" font-size="27" fill="#f4f6fc" font-weight="700" text-anchor="start" letter-spacing="0">8 workers</text>
+<rect x="1385" y="333" width="141" height="33" rx="16" fill="#183b35" stroke="#28604d"/>
+<text x="1456" y="355" font-size="17" fill="#54e5a6" font-weight="700" text-anchor="middle" letter-spacing="0">4/6 fastest</text>
+<text x="836" y="385" font-size="16" fill="#a1afc4" font-weight="400" text-anchor="start" letter-spacing="0">Requests/sec · higher is better</text>
+<rect x="1094" y="399" width="139" height="310" rx="9" fill="#292a46" stroke="#49436d"/>
+<text x="1163" y="422" font-size="17" fill="#a9a0ff" font-weight="700" text-anchor="middle" letter-spacing="0">OmniPHP</text>
+<text x="1301" y="422" font-size="17" fill="#43c9e7" font-weight="700" text-anchor="middle" letter-spacing="0">Laravel Go</text>
+<text x="1453" y="422" font-size="17" fill="#ffad76" font-weight="700" text-anchor="middle" letter-spacing="0">Laravel Rust</text>
+<text x="836" y="454" font-size="17" fill="#f4f6fc" font-weight="700" text-anchor="start" letter-spacing="0">HTTP routing / JSON</text>
+<text x="836" y="472" font-size="14" fill="#a1afc4" font-weight="400" text-anchor="start" letter-spacing="0">Minimal response</text>
+<rect x="1102" y="434" width="122" height="33" rx="7" fill="#1a483e" stroke="#2b6856"/>
+<text x="1163" y="457" font-size="22" fill="#54e5a6" font-weight="700" text-anchor="middle" letter-spacing="0">127,621</text>
+<text x="1301" y="457" font-size="22" fill="#d9e2f2" font-weight="500" text-anchor="middle" letter-spacing="0">107,926</text>
+<text x="1453" y="457" font-size="22" fill="#d9e2f2" font-weight="500" text-anchor="middle" letter-spacing="0">123,597</text>
+<path d="M836 480H1526" stroke="#344057" stroke-opacity=".8"/>
+<text x="836" y="501" font-size="17" fill="#f4f6fc" font-weight="700" text-anchor="start" letter-spacing="0">Dynamic JSON</text>
+<text x="836" y="519" font-size="14" fill="#a1afc4" font-weight="400" text-anchor="start" letter-spacing="0">20 objects</text>
+<rect x="1102" y="481" width="122" height="33" rx="7" fill="#1a483e" stroke="#2b6856"/>
+<text x="1163" y="504" font-size="22" fill="#54e5a6" font-weight="700" text-anchor="middle" letter-spacing="0">121,276</text>
+<text x="1301" y="504" font-size="22" fill="#d9e2f2" font-weight="500" text-anchor="middle" letter-spacing="0">91,205</text>
+<text x="1453" y="504" font-size="22" fill="#d9e2f2" font-weight="500" text-anchor="middle" letter-spacing="0">114,088</text>
+<path d="M836 527H1526" stroke="#344057" stroke-opacity=".8"/>
+<text x="836" y="548" font-size="17" fill="#f4f6fc" font-weight="700" text-anchor="start" letter-spacing="0">PostgreSQL lookup</text>
+<text x="836" y="566" font-size="14" fill="#a1afc4" font-weight="400" text-anchor="start" letter-spacing="0">1 row by primary key</text>
+<rect x="1102" y="528" width="122" height="33" rx="7" fill="#1a483e" stroke="#2b6856"/>
+<text x="1163" y="551" font-size="22" fill="#54e5a6" font-weight="700" text-anchor="middle" letter-spacing="0">58,109</text>
+<text x="1301" y="551" font-size="22" fill="#d9e2f2" font-weight="500" text-anchor="middle" letter-spacing="0">45,340</text>
+<text x="1453" y="551" font-size="22" fill="#d9e2f2" font-weight="500" text-anchor="middle" letter-spacing="0">53,649</text>
+<path d="M836 574H1526" stroke="#344057" stroke-opacity=".8"/>
+<text x="836" y="595" font-size="17" fill="#f4f6fc" font-weight="700" text-anchor="start" letter-spacing="0">PostgreSQL list</text>
+<text x="836" y="613" font-size="14" fill="#a1afc4" font-weight="400" text-anchor="start" letter-spacing="0">20 rows</text>
+<rect x="1102" y="575" width="122" height="33" rx="7" fill="#1a483e" stroke="#2b6856"/>
+<text x="1163" y="598" font-size="22" fill="#54e5a6" font-weight="700" text-anchor="middle" letter-spacing="0">53,721</text>
+<text x="1301" y="598" font-size="22" fill="#d9e2f2" font-weight="500" text-anchor="middle" letter-spacing="0">39,548</text>
+<text x="1453" y="598" font-size="22" fill="#d9e2f2" font-weight="500" text-anchor="middle" letter-spacing="0">48,688</text>
+<path d="M836 621H1526" stroke="#344057" stroke-opacity=".8"/>
+<text x="836" y="642" font-size="17" fill="#f4f6fc" font-weight="700" text-anchor="start" letter-spacing="0">Async database I/O</text>
+<text x="836" y="660" font-size="14" fill="#a1afc4" font-weight="400" text-anchor="start" letter-spacing="0">10 ms sleep · c=64</text>
+<text x="1163" y="645" font-size="22" fill="#d9e2f2" font-weight="500" text-anchor="middle" letter-spacing="0">4,984</text>
+<rect x="1240" y="622" width="122" height="33" rx="7" fill="#1a483e" stroke="#2b6856"/>
+<text x="1301" y="645" font-size="22" fill="#54e5a6" font-weight="700" text-anchor="middle" letter-spacing="0">5,430</text>
+<text x="1453" y="645" font-size="22" fill="#d9e2f2" font-weight="500" text-anchor="middle" letter-spacing="0">5,354</text>
+<path d="M836 668H1526" stroke="#344057" stroke-opacity=".8"/>
+<text x="836" y="689" font-size="17" fill="#f4f6fc" font-weight="700" text-anchor="start" letter-spacing="0">Connection pool load</text>
+<text x="836" y="707" font-size="14" fill="#a1afc4" font-weight="400" text-anchor="start" letter-spacing="0">10 ms sleep · c=128</text>
+<text x="1163" y="692" font-size="22" fill="#d9e2f2" font-weight="500" text-anchor="middle" letter-spacing="0">5,463</text>
+<text x="1301" y="692" font-size="22" fill="#d9e2f2" font-weight="500" text-anchor="middle" letter-spacing="0">5,349</text>
+<rect x="1392" y="669" width="122" height="33" rx="7" fill="#1a483e" stroke="#2b6856"/>
+<text x="1453" y="692" font-size="22" fill="#54e5a6" font-weight="700" text-anchor="middle" letter-spacing="0">5,534</text>
+<rect x="50" y="750" width="1500" height="100" rx="14" fill="url(#card)" stroke="#3b4660"/>
+<text x="76" y="785" font-size="25" fill="#54e5a6" font-weight="700" text-anchor="start" letter-spacing="0">10/12 throughput wins</text>
+<text x="76" y="817" font-size="19" fill="#f4f6fc" font-weight="400" text-anchor="start" letter-spacing="0">36/36 runs: 100% HTTP 200 · 0 errors</text>
+<path d="M76 834H1524" stroke="#344057" stroke-opacity=".8"/>
+<text x="700" y="781" font-size="17" fill="#a1afc4" font-weight="700" text-anchor="start" letter-spacing="0">Post-test RSS (MB) · 1 worker / 8 workers</text>
+<text x="700" y="815" font-size="19" fill="#a9a0ff" font-weight="700" text-anchor="start" letter-spacing="0">OmniPHP  38.5 / 206.9</text>
+<text x="985" y="815" font-size="19" fill="#43c9e7" font-weight="700" text-anchor="start" letter-spacing="0">Go  46.7 / 54.8</text>
+<text x="1270" y="815" font-size="19" fill="#ffad76" font-weight="700" text-anchor="start" letter-spacing="0">Rust  20.8 / 28.0</text>
+<text x="800" y="878" font-size="16" fill="#a1afc4" font-weight="400" text-anchor="middle" letter-spacing="0">PHP 8.6 JIT · Go 1.27 · Rust 1.100 · HTTP/1.1 keep-alive · 64 PG connections total · 10k rows · 6s/run · c=64 unless noted · 2026-12-10</text>
+</g></svg>

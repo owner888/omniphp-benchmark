@@ -1,0 +1,18 @@
+{
+    "name": "bench/omniphp-app",
+    "description": "OmniPHP Fiber HTTP + Async PostgreSQL 18 benchmark app",
+    "type": "project",
+    "require": {
+        "php": ">=8.4",
+        "omniphp/framework": "^0.7.0"
+    },
+    "repositories": [
+        {
+            "type": "vcs",
+            "url": "https://github.com/owner888/omniphp.git"
+        }
+    ],
+    "config": {
+        "optimize-autoloader": true
+    }
+}
