@@ -16,6 +16,20 @@ Rust 在数据库连接池阻塞休眠（`pg_sleep`）场景领先，且驻留�
 
 [完整 HTTP/2 报告](reference/2026-12-10-http2/REPORT.md) · [单 Worker 原始 JSON](reference/2026-12-10-http2/workers-1) · [8 Worker 原始 JSON](reference/2026-12-10-http2/workers-8)
 
+## 响应头对齐与 3 轮重复方差测试（`BENCH_PARITY=1 BENCH_RUNS=3`）
+
+Laravel Go 与 Laravel Rust 默认对每个响应附加 `Date`、每请求随机 `X-Request-Id`、`X-Content-Type-Options`、`X-Frame-Options`、`Vary` 与 CORS 响应头，而 OmniPHP 默认将这些头设为按需启用。
+
+开启 `BENCH_PARITY=1` 后，OmniPHP 会挂载真实洋葱中间件，对每个请求通过 `bin2hex(random_bytes(16))` 生成独立 `X-Request-Id` 并完整输出上述所有响应头（同时绕过零额外头的快速路径，由 `smoke.py --parity` 逐项核验）。`run.sh` 默认执行 **3 轮重复测量**并统计中位数、最小–最大值区间与变异系数（CV%）。
+
+在 3 轮单 Worker HTTP/2 对齐模式（4 秒/轮）下：
+- **极简 HTTP/JSON**：OmniPHP 中位数 **152,693 RPS**（p99 **0.527 ms**，CV 2.6%），接近 Laravel Rust 的 159,728 RPS（p99 `0.725 ms`），达到 Laravel Go 39,759 RPS 的 **3.84 倍**；
+- **动态 JSON（20 对象）**：OmniPHP **69,740 RPS**（p99 **1.203 ms**）领先 Rust（67,173 RPS，p99 `1.525 ms`）与 Go（28,916 RPS）；
+- **PostgreSQL 单行查询**：OmniPHP **54,009 RPS**（p99 **1.880 ms**，CV 0.7%）领先 Rust（48,085 RPS，p99 `2.953 ms`）**+12.3%**、领先 Go（26,206 RPS）**2.06 倍**；
+- **PostgreSQL 20 行列表**：OmniPHP **36,756 RPS**（p99 **2.453 ms**，CV 1.0%）领先 Rust（29,237 RPS，p99 `3.709 ms`）**+25.7%**、领先 Go（21,097 RPS）**1.74 倍**。
+
+[HTTP/2 对齐完整报告（3 轮中位数 / CV%）](reference/2026-12-10-parity-http2/REPORT.md) · [HTTP/1.1 对齐完整报告（3 轮中位数 / CV%）](reference/2026-12-10-parity-http1/REPORT.md)
+
 ## 2026-12-10 HTTP/1.1 性能测试结果（OmniPHP v0.7.6）
 
 ![HTTP/1.1 性能对比](reference/2026-12-10/benchmark-comparison.png)
@@ -55,12 +69,13 @@ bash run.sh all
 `setup.sh` 创建并校验统一测试数据，安装锁定版本的依赖并编译 Go/Rust。重复执行不会删除已有数据。`run.sh` 顺序运行三个服务，核对五个接口的完整 JSON 值，再执行预热和六项压测，任一请求错误都会中止。每次生成独立 `runs/` 目录，包括原始 JSON、日志、版本信息、RSS 和 `REPORT.md`。
 
 ```bash
-bash run.sh 1                       # HTTP/1.1，仅单 Worker
-bash run.sh 8                       # HTTP/1.1，仅 8 Worker
-BENCH_PROTO=http2 bash run.sh all   # 原生 HTTP/2（h2c），1 Worker 与 8 Worker
-BENCH_PROTO=http2 bash run.sh 1     # 原生 HTTP/2（h2c），仅单 Worker
-BENCH_DURATION=1s bash run.sh all   # 快速验证
-ONLY_FW=omniphp bash run.sh 1       # 仅测试 OmniPHP
+bash run.sh 1                                             # HTTP/1.1，单 Worker，3 轮中位数 + CV%
+bash run.sh 8                                             # HTTP/1.1，8 Worker，3 轮
+BENCH_PARITY=1 bash run.sh 1                              # HTTP/1.1 完整响应头与中间件对齐模式
+BENCH_PROTO=http2 bash run.sh all                         # 原生 HTTP/2（h2c），1 与 8 Worker
+BENCH_PROTO=http2 BENCH_PARITY=1 bash run.sh 1            # 原生 HTTP/2 完整响应头对齐，3 轮
+BENCH_RUNS=1 BENCH_DURATION=1s bash run.sh all            # 快速验证
+ONLY_FW=omniphp bash run.sh 1                             # 仅测试 OmniPHP
 ```
 
 欢迎通过 GitHub Issues 或 Pull Requests 分享你的复测结果、硬件配置和改进建议。详细测试方法见 [英文 README](README.md)。

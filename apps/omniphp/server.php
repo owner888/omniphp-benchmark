@@ -7,6 +7,7 @@ require __DIR__ . '/vendor/autoload.php';
 use OmniPHP\Database\DB;
 use OmniPHP\Http\Context;
 use OmniPHP\Http\FiberServer;
+use OmniPHP\Http\Middleware;
 use OmniPHP\Http\RequestLogger;
 use OmniPHP\Http\Router;
 use Owner888\Server\Process\SupervisorConfig;
@@ -52,6 +53,36 @@ $buildItems = static function (): array {
     }
     return $items;
 };
+
+// Optional header & middleware parity mode (matches Laravel Go / Rust default API response headers)
+if (getenv('BENCH_PARITY') === '1') {
+    Router::middleware(new class implements Middleware {
+        private int $dateSec = -1;
+        private string $dateHeader = '';
+
+        public function handle(Context $ctx, callable $next): mixed
+        {
+            $now = time();
+            if ($now !== $this->dateSec) {
+                $this->dateSec = $now;
+                $this->dateHeader = gmdate('D, d M Y H:i:s', $now) . ' GMT';
+            }
+            $reqId = $ctx->header('x-request-id');
+            if (!is_string($reqId) || $reqId === '') {
+                $reqId = bin2hex(random_bytes(16));
+            }
+            $ctx->writer()->withHeaders([
+                'Date' => $this->dateHeader,
+                'X-Request-Id' => $reqId,
+                'X-Content-Type-Options' => 'nosniff',
+                'X-Frame-Options' => 'SAMEORIGIN',
+                'Vary' => 'Origin',
+                'Access-Control-Allow-Origin' => '*',
+            ]);
+            return $next($ctx);
+        }
+    });
+}
 
 Router::get('/api/ping', static function (Context $ctx): void {
     $ctx->json(['ok' => true, 'framework' => 'omniphp']);

@@ -23,6 +23,28 @@ Apple M5 (10 cores, macOS 27.0.1), PHP 8.6.0 with tracing JIT, Go 1.27.4, Rust 1
 
 - [Full HTTP/2 report](reference/2026-12-10-http2/REPORT.md) · [Raw JSON, 1 worker](reference/2026-12-10-http2/workers-1) · [8 workers](reference/2026-12-10-http2/workers-8) · [SVG graphic](reference/2026-12-10-http2/benchmark-comparison-http2.svg)
 
+## Header parity & multi-run variance (`BENCH_PARITY=1 BENCH_RUNS=3`)
+
+By default, Laravel Go and Laravel Rust attach per-request `Date`, `X-Request-Id` (32-hex random ID), `X-Content-Type-Options: nosniff`, `X-Frame-Options: SAMEORIGIN`, `Vary` and CORS headers on every API response, whereas OmniPHP keeps those headers opt-in.
+
+To compare with identical middleware & response-header work, `BENCH_PARITY=1` enables a real OmniPHP onion middleware that generates a per-request `bin2hex(random_bytes(16))` `X-Request-Id`, formats `Date`, sets security/CORS headers, and bypasses OmniPHP's zero-header response fast path (verified by `smoke.py --parity`). Each case is measured across **3 runs** (4 seconds each) reporting median, min–max range, and CV%.
+
+### Single-worker HTTP/2 with header parity (3-run median)
+
+| Scenario | OmniPHP v0.8.0 (`php-server v0.8.1`) | Laravel Go v0.3.0 | Laravel Rust v0.3.0 |
+|---|---:|---:|---:|
+| Minimal HTTP / JSON | 152,693 RPS (p99 **0.527 ms**, CV 2.6%) | 39,759 RPS (`3.091 ms`, CV 2.4%) | **159,728 RPS** (`0.725 ms`, CV 1.6%) |
+| Dynamic JSON (20 objects) | **69,740 RPS** (p99 **1.203 ms**, CV 3.5%) | 28,916 RPS (`3.973 ms`, CV 4.1%) | 67,173 RPS (`1.525 ms`, CV 1.1%) |
+| PostgreSQL primary-key lookup | **54,009 RPS** (p99 **1.880 ms**, CV 0.7%) | 26,206 RPS (`5.292 ms`, CV 0.5%) | 48,085 RPS (`2.953 ms`, CV 9.9%) |
+| PostgreSQL list (20 rows) | **36,756 RPS** (p99 **2.453 ms**, CV 1.0%) | 21,097 RPS (`6.335 ms`, CV 0.5%) | 29,237 RPS (`3.709 ms`, CV 7.7%) |
+| Async database I/O (c=64) | 5,582 RPS (CV 0.2%) | 5,520 RPS (CV 1.1%) | **5,605 RPS** (CV 0.5%) |
+| Async database I/O (c=128) | 5,735 RPS (CV 0.4%) | 5,730 RPS (CV 0.5%) | **5,757 RPS** (CV 0.1%) |
+
+- [HTTP/2 parity full report (3-run median, range, CV%)](reference/2026-12-10-parity-http2/REPORT.md) · [Raw JSON](reference/2026-12-10-parity-http2/workers-1)
+- [HTTP/1.1 parity full report (3-run median, range, CV%)](reference/2026-12-10-parity-http1/REPORT.md) · [Raw JSON](reference/2026-12-10-parity-http1/workers-1)
+
+In HTTP/1.1 parity mode (3-run median), OmniPHP achieves 105,676 RPS on `/ping`, 63,748 on `/json`, 50,836 on single-row DB lookup (p99 1.907 ms vs Rust's 2.089 ms), and **37,551** on 20-row DB list (leading both Rust's 36,041 and Go's 28,431).
+
 ## Published HTTP/1.1 run — OmniPHP v0.7.6 (2026-12-10)
 
 ![OmniPHP v0.7.6 HTTP/1.1 benchmark results](reference/2026-12-10/benchmark-comparison.png)
@@ -80,12 +102,13 @@ bash run.sh all
 `setup.sh` installs pinned versions using Composer, Go modules and Cargo, then validates the deterministic fixture. Repeat setup safely against the same fixture; it does not delete existing rows. `run.sh` launches only one framework at a time, validates exact JSON payloads for all five endpoints, warms up each server, and runs six workloads. HTTP requests are sent over loopback. Each run produces a separate directory under `runs/` containing raw JSON, environment details, RSS measurements, server logs and `REPORT.md`. The runner stops if an endpoint fails validation or returns an error during measurement.
 
 ```bash
-bash run.sh 1                       # HTTP/1.1, 1 worker only
-bash run.sh 8                       # HTTP/1.1, 8 workers only
-BENCH_PROTO=http2 bash run.sh all   # Native HTTP/2 (h2c), 1 and 8 workers
-BENCH_PROTO=http2 bash run.sh 1     # Native HTTP/2 (h2c), 1 worker only
-BENCH_DURATION=1s bash run.sh all   # quick verification run
-ONLY_FW=omniphp bash run.sh 1       # a single implementation
+bash run.sh 1                                             # HTTP/1.1, 1 worker, 3 runs (median + CV%)
+bash run.sh 8                                             # HTTP/1.1, 8 workers, 3 runs
+BENCH_PARITY=1 bash run.sh 1                              # HTTP/1.1 with Date/X-Request-Id/security header parity
+BENCH_PROTO=http2 bash run.sh all                         # Native HTTP/2 (h2c), 1 and 8 workers
+BENCH_PROTO=http2 BENCH_PARITY=1 bash run.sh 1            # Native HTTP/2 with full header parity, 3 runs
+BENCH_RUNS=1 BENCH_DURATION=1s bash run.sh all            # quick verification run
+ONLY_FW=omniphp bash run.sh 1                             # a single implementation
 ```
 
 ## Benchmark methodology and source code
